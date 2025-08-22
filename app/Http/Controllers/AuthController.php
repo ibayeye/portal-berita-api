@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\LoginRequest;
-use App\Http\Requests\RegisterRequest;
-use App\Http\Requests\UpdateRequest;
+use App\Http\Requests\AuthRequest\LoginRequest;
+use App\Http\Requests\AuthRequest\RegisterRequest;
+use App\Http\Requests\AuthRequest\UpdateRequest;
 use Illuminate\Http\Request;
 use App\Traits\ApiResponse;
 use App\Services\AuthService;

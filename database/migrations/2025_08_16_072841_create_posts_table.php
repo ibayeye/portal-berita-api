@@ -14,10 +14,11 @@ return new class extends Migration
         Schema::create('posts', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->string('image');
+            $table->string('image')->nullable();
             $table->string('title');
             $table->text('content');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

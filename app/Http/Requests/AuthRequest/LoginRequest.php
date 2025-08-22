@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\AuthRequest;
 
-use App\Traits\ApiResponse;
 use Illuminate\Foundation\Http\FormRequest;
+use App\Traits\ApiResponse;
 use Illuminate\Http\Exceptions\HttpResponseException;
 
-class UpdateRequest extends FormRequest
+class LoginRequest extends FormRequest
 {
     use ApiResponse;
     /**
@@ -25,17 +25,17 @@ class UpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => 'email|unique:users,email',
-            'password' => 'min:8',
+            'email' => 'required|email',
+            'password' => 'required',
         ];
     }
 
     public function messages(): array
     {
         return [
+            'email.required' => 'Email wajib diisi',
             'email.email' => 'Email tidak valid',
-            'email.unique' => 'Email sudah terdaftar',
-            'password.min' => 'Password minimal 8 karakter',
+            'password.required' => 'Password wajib diisi',
         ];
     }
 
